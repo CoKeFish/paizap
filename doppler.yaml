@@ -1,0 +1,10 @@
+setup:
+  - project: paizap
+    config: loc
+    path: .
+  - project: stellar-contratos
+    config: dev
+    path: app
+  - project: stellar-contratos
+    config: dev
+    path: sitio
