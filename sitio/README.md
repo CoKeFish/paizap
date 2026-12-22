@@ -22,6 +22,11 @@ Se compila dentro de Docker porque Astro pide un Node más nuevo que el del PC (
 Para publicarlo en una subcarpeta, como GitHub Pages, la imagen recibe `SITIO_URL` y `SITIO_BASE`
 (ver `astro.config.mjs` y `Dockerfile`).
 
+## Publicarlo
+
+Cada cambio en `sitio/` que llega a `main` se publica solo en https://paizap.vercel.app
+(`.github/workflows/publicar-sitio.yml`).
+
 ## La demo
 
 Los aparatos de `/demo/` son simulados. La cuenta y los pagos sí son reales, en

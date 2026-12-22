@@ -1,0 +1,36 @@
+# Publica el sitio en https://paizap.vercel.app con cada cambio en sitio/.
+# No usa ninguna clave: Vercel confía en este repositorio y en esta rama, y solo para este proyecto.
+name: Publicar el sitio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - sitio/**
+      - .github/workflows/publicar-sitio.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publicar-sitio
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Entrar a Vercel
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+
+      - name: Publicar
+        working-directory: sitio
+        run: npx --yes vercel@69 deploy --prod --yes
